@@ -61,6 +61,7 @@ As a potentially more up-to-date alternative, the following files are automatica
 ### Alternate Versions
 
 Variants of the C/FD targeting older ATS versions
+or certain modded game installations
 can be typeset from the source data in this repository.
 Use the [make-old-tree.pl](script/make-old-tree.pl) tool.
 

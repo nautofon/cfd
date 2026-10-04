@@ -2,10 +2,14 @@
 
 use v5.36;
 
+use Getopt::Long 2.33 qw( GetOptions :config gnu_getopt );
+use List::Util 1.33 qw( any );
 use Path::Tiny qw( path );
+use Pod::Usage qw( pod2usage );
 
 my $TARGET_BASE = path('old');
 my $DEFAULT_TARGET = '1.49';
+my $MODS_YAML_FILE = path('mods/mods.yaml');
 
 # Regex pieces
 my $TOKEN = qr/[0-9a-z_]{1,12}/;
@@ -15,15 +19,47 @@ my $LOCATION_CMD = qr/\\Location$BRACES/;
 my $OLD_CMD = qr/\\Old\b([^{]*)$BRACES/;
 my $OLD_VERSION = qr/\[($VERSION_SUBDIR.*?)\]/;
 
+
 # CLI args
+
+pod2usage unless GetOptions \my %opts, qw(
+  mod=s@
+);
+pod2usage if ! @ARGV && $opts{mod};
+
 my $TARGET_VERSION = shift @ARGV || $DEFAULT_TARGET;
 my @STATE_DIRS = @ARGV
   ? map { path($_) } @ARGV
   : sort grep { $_->is_dir } path('cities')->children(qr/\A$TOKEN\z/);
 
+my $MOD;
+if ($opts{mod}) {
+  $opts{mod} = join '+', $opts{mod}->@*;
+
+  require YAML::PP;
+  my $yaml = ( YAML::PP->new->load_file($MODS_YAML_FILE) )[0];
+  $MOD = $yaml->{ $opts{mod} }{$TARGET_VERSION}
+    or pod2usage "mod '$opts{mod}' for ATS '$TARGET_VERSION': Unspecified in mods.yaml";
+
+  if (@ARGV) {
+    for my $state (keys $MOD->{cities}->%*) {
+      delete $MOD->{cities}{$state} unless any { $_ eq "cities/$state" } @ARGV;
+    }
+  }
+}
+
+
 # Sanity checks
+
+warn "$0: Warning: none of these state dirs are included in the mod '$opts{mod}': @ARGV\n"
+  if $MOD && ! $MOD->{cities}->%*;
+
+warn "$0: Warning: state dir '$_' missing 'cities/'\n"
+  for grep { ! /\Acities\// } @STATE_DIRS;
+
 $TARGET_VERSION =~ m/\A$VERSION_SUBDIR(?!\d)/a
   or die "$0: Can't use '$TARGET_VERSION' as target version\n";
+
 $TARGET_VERSION ge '1.45'
   or warn "$0: Warning: using target versions earlier than 1.45 may produce incomplete or incorrect content\n";
   # 1.45: gas station rebranding Chemron -> Aron, Heart's -> Phoenix etc.
@@ -44,6 +80,7 @@ sub old_outside_matter ($path) {
   s{\\MinVersion$BRACES$BRACES(\n?)}{
     $TARGET_VERSION ge $1 ? "$2$3" : "%$2% $1+\n"
   }eg;
+  s{\\ModDescriptionText(\\|\s*)}{ $MOD->{static}{description} }egn;
   return $_;
 }
 
@@ -139,8 +176,28 @@ sub add_to_files_from_dir ($files, $dir) {
 }
 
 
+sub add_to_files_from_mod ($files, $mod_data) {
+  for my $state_dir ( @STATE_DIRS ) {
+    add_to_files_from_dir $files, $state_dir
+      unless exists $mod_data->{cities}{ $state_dir->basename };
+  }
+  for my $state ( keys $mod_data->{cities}->%* ) {
+    for my $file ( keys $mod_data->{cities}{$state}->%* ) {
+      $files->{"cities/$state/$file"} = $mod_data->{cities}{$state}{$file};
+    }
+  }
+  for my $file ( keys $mod_data->{cfd}->%* ) {
+    $files->{"cfd/$file"} = $mod_data->{cfd}{$file};
+  }
+}
+
+
 sub make_old_for_files ($files) {
-  my %files = $files->%*;
+  # Default to .tex if no file type extension is present
+  my %files =
+    map { path($_)->basename !~ m/\./ ? path("$_.tex") : path($_) }
+    $files->%*;
+
   for my $file ( sort keys %files ) {
     my $source_file = $files{ $file };
     my $target_file = $TARGET_BASE->child( $file );
@@ -166,7 +223,12 @@ $files{$_} = path($_) for qw(
   locdescs.tex
 );
 
-add_to_files_from_dir(\%files, $_) for @STATE_DIRS, path('cfd');
+if ($MOD) {
+  add_to_files_from_mod(\%files, $MOD);
+}
+else {
+  add_to_files_from_dir(\%files, $_) for @STATE_DIRS, path('cfd');
+}
 
 make_old_for_files(\%files);
 
@@ -335,14 +397,29 @@ to cover use of that mod should indicate that there is no content
 available for those cities rather than just using the vanilla
 descriptions.
 
-At time of this writing map mods are not implemented here, but this
-will probably change sooner rather than later.
+All information on map mods is contained in the directory C<mods>.
+Targeting map mods with the C/FD is B<experimental;> the directory
+may be removed entirely in future if the experiment should fail.
+
+A game mod name may be given with the C<--mod> option.
+The ATS target version is mandatory when C<--mod> is given.
+With C<--mod>, the C<old> subdir contents will be tailored for
+the given combination of game version and game mods, provided
+that the relevant details for that particular combination are
+specified in the file F<mods/mods.yaml>.
+
+  script/make-old-tree.pl --mod modname targetversion
+
+When mods are targeted, the term "old tree" doesn't necessarily fit.
+Think of it as an "alt tree" instead, for "alternate".
 
 =head1 PREREQUISITES
 
 =over
 
 =item * L<Path::Tiny>
+
+=item * L<YAML::PP> (only for mods)
 
 =back
 

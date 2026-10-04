@@ -1,0 +1,60 @@
+---
+
+ProMods:
+  static: &pmstatic
+    description: the ProMods Canada map mod
+
+  1.49: &pm49
+    cfd:
+      backmatter-single:    mods/ProMods-SierraNevada/backmatter-single
+      frontmatter-preview:  mods/ProMods-SierraNevada/frontmatter-preview
+      preview:              mods/ProMods/preview
+    cities:
+      bc: &pm49bc
+        _all:         mods/ProMods/bc/_all-1.49.tex
+    static: *pmstatic
+
+  1.48: *pm49
+  1.47: *pm49
+  1.46: *pm49
+  1.45: *pm49
+  1.44: *pm49
+  1.43: *pm49
+  1.42: *pm49
+
+SierraNevada:
+  static: &snstatic
+    description: the Sierra Nevada map mod
+
+  1.49: &sn49
+    cfd:
+      backmatter-single:    mods/ProMods-SierraNevada/backmatter-single
+      frontmatter-preview:  mods/ProMods-SierraNevada/frontmatter-preview
+      preview:              mods/SierraNevada/preview
+    cities:
+      california: &sn49ca
+        _all:         mods/SierraNevada/california/_all-1.49.tex
+      nevada: &sn49nv
+        _all:         mods/SierraNevada/nevada/_all-1.49.tex
+    static: *snstatic
+
+  1.48: *sn49
+  1.47: *sn49
+
+ProMods+SierraNevada: &pmsn
+  static: &pmsnstatic
+    description: the ProMods Canada and Reforma Sierra Nevada map mods
+
+  1.49: &pmsn49
+    cfd:
+      backmatter-single:    mods/ProMods-SierraNevada/backmatter-single
+      frontmatter-preview:  mods/ProMods-SierraNevada/frontmatter-preview
+      preview:              mods/ProMods-SierraNevada/preview
+    cities:
+      bc: *pm49bc
+      california: *sn49ca
+      nevada: *sn49nv
+    static: *pmsnstatic
+
+  1.48: *pmsn49
+  1.47: *pmsn49
