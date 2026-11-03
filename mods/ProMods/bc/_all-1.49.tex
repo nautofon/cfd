@@ -1,3 +1,35 @@
 \ChapterForState[incomplete]{BC}{British Columbia}
 
-\Forthcoming
+
+% Route shields
+
+\NewDocumentCommand{\BC}{ O{} m O{} }{%
+\ifthenelse{\NOT \isempty{#3}}{\shieldUndef{BC #1 #2 #3}}{%
+\ifthenelse{\NOT \isempty{#1}}{\shieldUndef{BC #1 #2}}{%
+\shieldBCH{#2}%
+}}}
+
+\newcommand*{\shieldBCH}[1]{\shieldState{Hwy}{#1}}
+
+
+\input{cities/bc/abbotsfrd_bc}
+\input{cities/bc/bralorne_bc}
+\input{cities/bc/cachecrk_bc}
+\input{cities/bc/coquitlam_bc}
+\input{cities/bc/delta_bc}
+\input{cities/bc/hope_bc}
+\input{cities/bc/horseshoe_bc}
+\input{cities/bc/kamloops_bc}
+\input{cities/bc/kelowna_bc}
+\input{cities/bc/lillooet_bc}
+\input{cities/bc/merritt_bc}
+\input{cities/bc/osoyoos_bc}
+\input{cities/bc/pemberton_bc}
+\input{cities/bc/penticton_bc}
+\input{cities/bc/princeton_bc}
+\input{cities/bc/salmonarm_bc}
+\input{cities/bc/squamish_bc}
+\input{cities/bc/surrey_bc}
+\input{cities/bc/vancouver_bc}
+\input{cities/bc/vernon_bc}
+\input{cities/bc/whistler_bc}

@@ -12,6 +12,27 @@ ProMods:
     cities:
       bc: &pm49bc
         _all:         mods/ProMods/bc/_all-1.49.tex
+        abbotsfrd_bc: mods/ProMods/bc/abbotsfrd_bc
+        bralorne_bc:  mods/ProMods/bc/bralorne_bc
+        cachecrk_bc:  mods/ProMods/bc/cachecrk_bc
+        coquitlam_bc: mods/ProMods/bc/coquitlam_bc
+        delta_bc:     mods/ProMods/bc/delta_bc
+        hope_bc:      mods/ProMods/bc/hope_bc
+        horseshoe_bc: mods/ProMods/bc/horseshoe_bc
+        kamloops_bc:  mods/ProMods/bc/kamloops_bc
+        kelowna_bc:   mods/ProMods/bc/kelowna_bc
+        lillooet_bc:  mods/ProMods/bc/lillooet_bc
+        merritt_bc:   mods/ProMods/bc/merritt_bc
+        osoyoos_bc:   mods/ProMods/bc/osoyoos_bc
+        pemberton_bc: mods/ProMods/bc/pemberton_bc
+        penticton_bc: mods/ProMods/bc/penticton_bc
+        princeton_bc: mods/ProMods/bc/princeton_bc
+        salmonarm_bc: mods/ProMods/bc/salmonarm_bc
+        squamish_bc:  mods/ProMods/bc/squamish_bc
+        surrey_bc:    mods/ProMods/bc/surrey_bc
+        vancouver_bc: mods/ProMods/bc/vancouver_bc
+        vernon_bc:    mods/ProMods/bc/vernon_bc
+        whistler_bc:  mods/ProMods/bc/whistler_bc
     static: *pmstatic
 
   1.48: *pm49
@@ -34,8 +55,50 @@ SierraNevada:
     cities:
       california: &sn49ca
         _all:         mods/SierraNevada/california/_all-1.49.tex
+        bakersfield:  cities/california/1.52/bakersfield
+        barstow:      cities/california/1.52/barstow
+        bishop:       mods/SierraNevada/california/bishop
+        carlsbad:     cities/california/1.52/carlsbad
+        el_centro:    cities/california/1.52/el_centro
+        eureka:       cities/california/eureka
+        fresno:       cities/california/1.49/fresno
+        hilt:         cities/california/hilt
+        huron:        cities/california/1.49/huron
+        leevining:    mods/SierraNevada/california/leevining
+        lonepine:     mods/SierraNevada/california/lonepine
+        los_angeles:  cities/california/1.52/los_angeles
+        ltahoe:       mods/SierraNevada/california/ltahoe
+        oakdale:      mods/SierraNevada/california/oakdale
+        oakland:      cities/california/1.49/oakland
+        oxnard:       cities/california/1.52/oxnard
+        redbluff:     mods/SierraNevada/california/redbluff
+        redding:      cities/california/redding
+        sacramento:   mods/SierraNevada/california/sacramento
+        san_diego:    cities/california/1.52/san_diego
+        san_francisc: cities/california/1.49/san_francisc
+        santa_cruz:   cities/california/1.49/santa_cruz
+        santa_maria:  cities/california/1.52/santa_maria
+        sonoraca:     mods/SierraNevada/california/sonoraca
+        stockton:     cities/california/1.49/stockton
+        susanv:       mods/SierraNevada/california/susanv
+        truckee:      mods/SierraNevada/california/truckee
+        ukiah:        cities/california/ukiah
+        yosemite_v:   mods/SierraNevada/california/yosemite_v
       nevada: &sn49nv
         _all:         mods/SierraNevada/nevada/_all-1.49.tex
+        austinv:      mods/SierraNevada/nevada/austinv
+        carson_city:  mods/SierraNevada/nevada/carson_city
+        elko:         mods/SierraNevada/nevada/elko
+        ely:          mods/SierraNevada/nevada/ely
+        eurekanv:     mods/SierraNevada/nevada/eurekanv
+        fallon:       mods/SierraNevada/nevada/fallon
+        jackpot:      cities/nevada/jackpot
+        las_vegas:    cities/nevada/las_vegas
+        pioche:       cities/nevada/pioche
+        primm:        cities/nevada/1.52/primm
+        reno:         mods/SierraNevada/nevada/reno
+        tonopah:      mods/SierraNevada/nevada/tonopah
+        winnemucca:   mods/SierraNevada/nevada/winnemucca
     static: *snstatic
 
   1.48: *sn49
