@@ -279,8 +279,10 @@ exit~#1/#2%
 {\textsl{The location descriptions for \ThisCity\ have not yet been field checked in ATS by the author.\textsuperscript{\scriptsize #2} Use with caution.}}%
 {\ifthenelse{\equal{#1}{Quick and dirty Nevada}}%
 {\textsl{This is makeshift content for \ThisCity\ in anticipation of the upcoming Nevada rebuild replacing the city entirely. Use with caution.}}%
+{\ifthenelse{\equal{#1}{Old base map}}%
+{\textsl{This is makeshift content for \ThisCity\ as it was in old ATS versions. Use~with~caution.}}%
 {\ClassError{locdescs}{CityDisclaimer reason '#1' unsupported}{}}%
-}}}
+}}}}
 
 
 
