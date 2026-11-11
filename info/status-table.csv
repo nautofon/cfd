@@ -1,10 +1,10 @@
 state,city,token,status,date,ver,remarks
 Arizona,Camp Verde,camp_verde,,,,reworked
 Arizona,Clifton,clifton,all,2023-02,1.46,
-Arizona,Flagstaff,flagstaff,,,,reworked
+Arizona,Flagstaff,flagstaff,cleanup,2026-11,1.58,Signs data
 Arizona,Grand Canyon Village,g_canyon_vlg,,,,reworked
 Arizona,Kayenta,kayenta,,,,reworked
-Arizona,Kingman,kingman,,,,reworked
+Arizona,Kingman,kingman,all,2026-11,1.60,
 Arizona,Lake Havasu City,lake_havasu,,,,new
 Arizona,Nogales,nogales,all,2022-12,1.46,
 Arizona,Page,page,,,,reworked
@@ -130,7 +130,7 @@ New Mexico,Artesia,artesia,all,2024-03,1.49,
 New Mexico,Carlsbad,carlsbad_nm,all,2024-03,1.49,
 New Mexico,Clovis,clovis,all,2024-03,1.49,
 New Mexico,Farmington,farmington,all,2020-06,1.37,
-New Mexico,Gallup,gallup,,,,reworked
+New Mexico,Gallup,gallup,all,2026-11,1.60,
 New Mexico,Hobbs,hobbs,all,2024-02,1.49,
 New Mexico,Las Cruces,las_cruces,all,2024-03,1.49,
 New Mexico,Raton,raton,all,2022-12,1.46,

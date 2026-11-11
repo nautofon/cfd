@@ -275,7 +275,7 @@ exit~#1/#2%
 \makeatother
 
 \NewDocumentCommand{\CityDisclaimer}{ m O{$\ast$} }{% #1 = reason, #2 = footnote
-{\ifthenelse{\equal{#1}{ATS IRL Map} \OR \equal{#1}{Directions Oregon}}%
+{\ifthenelse{\equal{#1}{ATS IRL Map} \OR \equal{#1}{Directions Oregon} \OR \equal{#1}{Signs data}}%
 {\textsl{The location descriptions for \ThisCity\ have not yet been field checked in ATS by the author.\textsuperscript{\scriptsize #2} Use with caution.}}%
 {\ifthenelse{\equal{#1}{Quick and dirty Nevada}}%
 {\textsl{This is makeshift content for \ThisCity\ in anticipation of the upcoming Nevada rebuild replacing the city entirely. Use with caution.}}%
