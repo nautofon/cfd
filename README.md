@@ -63,7 +63,7 @@ As a potentially more up-to-date alternative, the following files are automatica
 Variants of the C/FD targeting older ATS versions
 or certain modded game installations
 can be typeset from the source data in this repository.
-Use the [make-old-tree.pl](script/make-old-tree.pl) tool.
+Use the [make-old-tree.pl](script/make-old-tree.pl#L246) tool.
 
 For example, the files
 [cfd-old-preview.pdf](https://nautofon.github.io/cfd/cfd-old-preview.pdf) /

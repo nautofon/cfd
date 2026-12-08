@@ -23,8 +23,11 @@ my $OLD_VERSION = qr/\[($VERSION_SUBDIR.*?)\]/;
 # CLI args
 
 pod2usage unless GetOptions \my %opts, qw(
+  dry-run
+  help|?
   mod=s@
 );
+pod2usage -verbose => 2 if $opts{help};
 pod2usage if ! @ARGV && $opts{mod};
 
 my $TARGET_VERSION = shift @ARGV || $DEFAULT_TARGET;
@@ -58,7 +61,7 @@ warn "$0: Warning: state dir '$_' missing 'cities/'\n"
   for grep { ! /\Acities\// } @STATE_DIRS;
 
 $TARGET_VERSION =~ m/\A$VERSION_SUBDIR(?!\d)/a
-  or die "$0: Can't use '$TARGET_VERSION' as target version\n";
+  or pod2usage "Can't use '$TARGET_VERSION' as target version";
 
 $TARGET_VERSION ge '1.45'
   or warn "$0: Warning: using target versions earlier than 1.45 may produce incomplete or incorrect content\n";
@@ -205,6 +208,11 @@ sub make_old_for_files ($files) {
     my $target_data = old_variant( $source_file );
     $target_file->parent->mkdir;
 
+    if ($opts{'dry-run'}) {
+      say "$target_file <- $source_file";
+      next;
+    }
+
     # Don't overwrite unchanged files (helps saving resources)
     my $target_unchanged = eval { $target_file->slurp_raw eq $target_data };
     $target_file->spew_raw( $target_data ) unless $target_unchanged;
@@ -238,6 +246,7 @@ __END__
 =head1 SYNOPSIS
 
   script/make-old-tree.pl [ targetversion [ statedirs ... ] ]
+  script/make-old-tree.pl --help
 
 =head1 DESCRIPTION
 
@@ -251,6 +260,27 @@ this tool currently defaults to ATS 1.49 (subject to change).
 One or more individual state directories to work on may be given
 as arguments after the target version. If none are given, this
 tool works on all states.
+
+=head1 OPTIONS
+
+=over
+
+=item --dry-run
+
+Instead of writing files, merely list the pathnames that would
+be used without this option to stdout.
+
+=item --help, -?
+
+Display this manual page.
+
+=item --mod modname
+
+Create output for the named "map mod". Requires explicit target
+version. Name and version must match data in F<mods/mods.yaml>.
+Experimental. See also L</"Targeting map mods"> below.
+
+=back
 
 =head1 MOTIVATION
 
@@ -426,3 +456,10 @@ Think of it as an "alt tree" instead, for "alternate".
 =head1 SEE ALSO
 
 L<https://forum.scssoft.com/viewtopic.php?p=2134646#p2134646>
+
+=head1 AUTHOR
+
+This software is copyright (c) 2026 by nautofon.
+
+You can redistribute it and/or modify it under the terms of Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International.
